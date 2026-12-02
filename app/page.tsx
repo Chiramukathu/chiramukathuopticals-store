@@ -1,4 +1,4 @@
-
+import SiteHeader from "./site-header";
 const categories = [
   { name: "Eyeglass Frames", icon: "👓", description: "Find a frame that reflects your style." },
   { name: "Sunglasses", icon: "🕶️", description: "Everyday comfort with a stylish look." },
@@ -35,7 +35,7 @@ export default function Home() {
       <div className="bg-[#173f35] px-4 py-2 text-center text-xs tracking-wider text-white">
         QUALITY EYEWEAR • TRUSTED SERVICE • PATHANAMTHITTA
       </div>
-
+      <SiteHeader />
       <header className="sticky top-0 z-20 border-b border-[#e8e5dc] bg-[#f8f7f2]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 md:px-10">
           <a href="#" className="text-lg font-bold tracking-wide md:text-xl">
