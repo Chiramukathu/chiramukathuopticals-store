@@ -4,6 +4,7 @@
 
 import { useState } from "react";
 import { useCart, type Product } from "../cart-provider";
+import SiteHeader from "../site-header";
 
 const products: Product[] = [
   {
@@ -117,7 +118,7 @@ const [search, setSearch] = useState("");
       <div className="bg-[#173f35] px-4 py-2 text-center text-xs tracking-wider text-white">
         CHIRAMUKATHU OPTICALS · WEBSITE DEMONSTRATION
       </div>
-
+      <SiteHeader /> 
       <header className="sticky top-0 z-20 border-b border-[#e8e5dc] bg-[#f8f7f2]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-5">
           <a href="/" className="text-sm font-bold tracking-wide md:text-xl">
