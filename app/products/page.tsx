@@ -1,21 +1,9 @@
 
+
 "use client";
 
-import { useEffect, useState } from "react";
-
-type Product = {
-  id: number;
-  name: string;
-  category: string;
-  price: number;
-  image: string;
-  description: string;
-};
-
-type CartItem = {
-  product: Product;
-  quantity: number;
-};
+import { useState } from "react";
+import { useCart, type Product } from "../cart-provider";
 
 const products: Product[] = [
   {
