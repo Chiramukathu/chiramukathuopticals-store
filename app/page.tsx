@@ -43,7 +43,7 @@ export default function Home() {
           </a>
           <nav className="hidden items-center gap-8 text-sm md:flex">
             <a href="#home" className="hover:text-[#a77b43]">Home</a>
-            <a href="#collections" className="hover:text-[#a77b43]">Collections</a>
+            <a href="/products" className="hover:text-[#a77b43]">Shop</a>
             <a href="#about" className="hover:text-[#a77b43]">Our Story</a>
             <a href="#contact" className="hover:text-[#a77b43]">Contact</a>
           </nav>
@@ -72,12 +72,14 @@ export default function Home() {
               affordability. Experience the care of a trusted local optical store.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
-              <a
-                href="#collections"
-                className="rounded-full bg-[#173f35] px-7 py-4 text-sm font-semibold text-white hover:bg-[#285b4c]"
-              >
-                Explore Collections
+            
+             <a
+              href="/products"
+              className="rounded-full bg-[#173f35] px-7 py-4 text-sm font-semibold text-white hover:bg-[#285b4c]"
+              >  
+              Shop Now
               </a>
+            
               <a
                 href="https://wa.me/919447363833"
                 className="rounded-full border border-[#173f35] px-7 py-4 text-sm font-semibold hover:bg-white"
@@ -179,6 +181,14 @@ export default function Home() {
             ))}
           </div>
         </div>
+        <div className="mt-12 text-center">
+        <a
+        href="/products"
+        className="inline-block rounded-full bg-[#173f35] px-8 py-4 text-sm font-semibold text-white hover:bg-[#285b4c]"
+        >
+        View All Products
+        </a>
+      </div>
       </section>
 
       <section id="about" className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-2 md:items-center md:px-10 md:py-28">
