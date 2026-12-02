@@ -112,18 +112,7 @@ const [search, setSearch] = useState("");
     return matchesCategory && matchesSearch;
   });
 
-  const cartCount = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
-
-  const cartTotal = cart.reduce(
-    (total, item) =>
-      total + item.product.price * item.quantity,
-    0
-  );
-
-  return (
+   return (
     <main className="min-h-screen bg-[#f8f7f2] text-[#173f35]">
       <div className="bg-[#173f35] px-4 py-2 text-center text-xs tracking-wider text-white">
         CHIRAMUKATHU OPTICALS · WEBSITE DEMONSTRATION
@@ -298,9 +287,10 @@ const [search, setSearch] = useState("");
 
                       <div className="flex items-center gap-3">
                         <button
-                          onClick={() =>
-                            changeQuantity(item.product.id, -1)
-                          }
+                        onClick={() =>
+                        updateQuantity(item.product.id, item.quantity - 1)
+                        }
+                        
                           aria-label="Decrease quantity"
                           className="h-9 w-9 rounded-full border"
                         >
@@ -313,7 +303,7 @@ const [search, setSearch] = useState("");
 
                         <button
                           onClick={() =>
-                            changeQuantity(item.product.id, 1)
+                          updateQuantity(item.product.id, item.quantity + 1)
                           }
                           aria-label="Increase quantity"
                           className="h-9 w-9 rounded-full border"
@@ -322,7 +312,7 @@ const [search, setSearch] = useState("");
                         </button>
 
                         <button
-                          onClick={() => removeItem(item.product.id)}
+                          onClick={() => removeFromCart(item.product.id)}
                           className="ml-2 text-xs text-red-700 underline"
                         >
                           Remove
