@@ -137,12 +137,12 @@ export default function CartPage() {
                 website. No real orders or payments are accepted.
               </p>
 
-              <button
-                disabled
-                className="mt-6 w-full rounded-full bg-gray-300 px-5 py-3 font-semibold text-gray-600"
+              <Link
+              href="/checkout"
+              className="mt-6 block w-full rounded-full bg-[#173f35] px-5 py-3 text-center font-semibold text-white hover:bg-[#285b4c]"
               >
-                Checkout (Demo Only)
-              </button>
+              Proceed to Demo Checkout
+              </Link>
 
               <Link
                 href="/products"
