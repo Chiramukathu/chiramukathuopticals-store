@@ -7,12 +7,13 @@ import { useCart } from "../cart-provider";
 import SiteHeader from "../site-header";
 
 export default function CheckoutPage() {
-  const { cart, cartCount, cartTotal } = useCart();
+  const { cart, cartCount, cartTotal, clearCart } = useCart();
   const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
+    clearCart();
   }
 
   return (
