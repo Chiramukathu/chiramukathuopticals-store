@@ -86,69 +86,19 @@ export default function ProductsPage() {
   const [selectedCategory, setSelectedCategory] =
     useState("All Products");
 
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [cartReady, setCartReady] = useState(false);
-  const [showCart, setShowCart] = useState(false);
-  const [search, setSearch] = useState("");
 
-  useEffect(() => {
-    try {
-      const savedCart = localStorage.getItem("chiramukathu-demo-cart");
-      if (savedCart) {
-        setCart(JSON.parse(savedCart) as CartItem[]);
-      }
-    } catch {
-      localStorage.removeItem("chiramukathu-demo-cart");
-    }
-    setCartReady(true);
-  }, []);
+const {
+  cart,
+  cartCount,
+  cartTotal,
+  addToCart,
+  updateQuantity,
+  removeFromCart,
+} = useCart();
 
-  useEffect(() => {
-    if (cartReady) {
-      localStorage.setItem(
-        "chiramukathu-demo-cart",
-        JSON.stringify(cart)
-      );
-    }
-  }, [cart, cartReady]);
+const [showCart, setShowCart] = useState(false);
+const [search, setSearch] = useState("");
 
-  function addToCart(product: Product) {
-    setCart((currentCart) => {
-      const existing = currentCart.find(
-        (item) => item.product.id === product.id
-      );
-
-      if (existing) {
-        return currentCart.map((item) =>
-          item.product.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-
-      return [...currentCart, { product, quantity: 1 }];
-    });
-
-    setShowCart(true);
-  }
-
-  function changeQuantity(productId: number, change: number) {
-    setCart((currentCart) =>
-      currentCart
-        .map((item) =>
-          item.product.id === productId
-            ? { ...item, quantity: item.quantity + change }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  }
-
-  function removeItem(productId: number) {
-    setCart((currentCart) =>
-      currentCart.filter((item) => item.product.id !== productId)
-    );
-  }
 
   const filteredProducts = products.filter((product) => {
     const matchesCategory =
